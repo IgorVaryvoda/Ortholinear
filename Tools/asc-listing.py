@@ -16,9 +16,15 @@ import glob, hashlib, json, os, sys, time, urllib.error, urllib.request
 APP = "6808996711"
 IAP = "6819696774"
 REPO = "https://github.com/IgorVaryvoda/Ortholinear"
+MARKETING_URL = "https://www.varyvoda.com/ortholinear/"
 LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promotionalText": 170, "description": 4000,
           "whatsNew": 4000, "iapName": 30, "iapDescription": 55}
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"}
+
+import re
+
+def _tokens(text):
+    return set(re.findall(r"[a-zA-Z0-9\u00C0-\u024F\u0400-\u04FF]+", text.lower()))
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -33,8 +39,21 @@ for path in sorted(glob.glob(os.path.join(root, "docs/listing/*.json"))):
     problems += [f"{k} is {len(v)} > {LIMITS[k]}" for k, v in listing.items() if k in LIMITS and len(v) > LIMITS[k]]
     keywords = listing.get("keywords", "")
     if ", " in keywords: problems.append("keywords have spaces after commas")
+    kw_list = [k.strip().lower() for k in keywords.split(",") if k.strip()]
+    if len(kw_list) != len(set(kw_list)):
+        problems.append("duplicate tokens inside keywords")
+    header_tokens = _tokens(listing.get("name", "")) | _tokens(listing.get("subtitle", ""))
+    repeated = sorted(set(kw_list) & header_tokens)
+    if repeated:
+        print(f"warning: {locale}: keywords repeat name/subtitle tokens: {', '.join(repeated)}", file=sys.stderr)
     if problems: sys.exit(f"{locale}: " + "; ".join(problems))
     listings[locale] = listing
+if "en-GB" in listings and "en-AU" in listings:
+    gb_kw = set(k.strip().lower() for k in listings["en-GB"]["keywords"].split(",") if k.strip())
+    au_kw = set(k.strip().lower() for k in listings["en-AU"]["keywords"].split(",") if k.strip())
+    overlap = sorted(gb_kw & au_kw)
+    if overlap:
+        print(f"warning: en-GB/en-AU keyword overlap: {', '.join(overlap)}", file=sys.stderr)
 print(f"{len(listings)} listings within limits: {' '.join(listings)}")
 if not apply: sys.exit()
 
@@ -89,24 +108,22 @@ for locale, listing in listings.items():
     done.append(upsert("appStoreVersionLocalizations", version_locs, "appStoreVersion", "appStoreVersions", version["id"], locale, {
         "description": listing["description"], "keywords": listing["keywords"],
         "promotionalText": listing["promotionalText"], "whatsNew": listing["whatsNew"],
-        "supportUrl": f"{REPO}/blob/main/SUPPORT.md", "marketingUrl": REPO}))
+        "supportUrl": f"{REPO}/blob/main/SUPPORT.md", "marketingUrl": MARKETING_URL}))
     # A live purchase's existing localizations can't be edited; only missing ones are added.
     if iap and locale not in iap_locs:
         done.append(upsert("inAppPurchaseLocalizations", iap_locs, "inAppPurchaseV2", "inAppPurchases", IAP, locale, {
             "name": listing["iapName"], "description": listing["iapDescription"]}))
     print(f"  {locale}: {', '.join(done)}")
 
-def upload_screenshots(locale, localization):
-    files = sorted(glob.glob(os.path.join(root, "goldie/out/screenshots/iphone-6.9", locale, "*.png")))
-    if not files: return f"no screenshots in goldie/out/screenshots/iphone-6.9/{locale}"
+def upload_screenshot_set(files, display_type, localization):
     sets = request("GET", f"/v1/appStoreVersionLocalizations/{localization}/appScreenshotSets")["data"]
-    shot_set = next((x["id"] for x in sets if x["attributes"]["screenshotDisplayType"] == "APP_IPHONE_67"), None)
+    shot_set = next((x["id"] for x in sets if x["attributes"]["screenshotDisplayType"] == display_type), None)
     if shot_set:
         for old in request("GET", f"/v1/appScreenshotSets/{shot_set}/appScreenshots")["data"]:
             request("DELETE", f"/v1/appScreenshots/{old['id']}")
     else:
         shot_set = request("POST", "/v1/appScreenshotSets", {"data": {"type": "appScreenshotSets",
-            "attributes": {"screenshotDisplayType": "APP_IPHONE_67"},
+            "attributes": {"screenshotDisplayType": display_type},
             "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": localization}}}}})["data"]["id"]
     for file in files:
         data = open(file, "rb").read()
@@ -120,7 +137,21 @@ def upload_screenshots(locale, localization):
             urllib.request.urlopen(req).read()
         request("PATCH", f"/v1/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"],
             "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
-    return f"{len(files)} screenshots"
+    return len(files)
+
+def upload_screenshots(locale, localization):
+    summary = []
+    for folder, display_type, label in [
+        ("iphone-6.9", "APP_IPHONE_67", "iPhone"),
+        ("ipad-13", "APP_IPAD_PRO_3GEN_129", "iPad"),
+    ]:
+        files = sorted(glob.glob(os.path.join(root, "goldie/out/screenshots", folder, locale, "*.png")))
+        if not files and locale in ("en-GB", "en-CA", "en-AU"):
+            files = sorted(glob.glob(os.path.join(root, "goldie/out/screenshots", folder, "en-US", "*.png")))
+        if files:
+            count = upload_screenshot_set(files, display_type, localization)
+            summary.append(f"{count} {label}")
+    return ", ".join(summary) if summary else f"no screenshots for {locale}"
 
 if screenshots:
     version_locs = by_locale(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")

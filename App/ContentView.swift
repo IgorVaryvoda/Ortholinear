@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 private let accent = Color(red: 0.12, green: 0.43, blue: 0.38)
@@ -6,6 +7,7 @@ private let paper = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
     : UIColor(red: 0.96, green: 0.95, blue: 0.92, alpha: 1) })
 
 struct ContentView: View {
+    @Environment(\.requestReview) private var requestReview
     /// The app's own copy keeps every extra on; the published copy is what the edition allows.
     @State private var preferences = { var loaded = PreferenceStore.load(); loaded.extrasEnabled = true; return loaded }()
     @State private var showGeometry = false
@@ -97,11 +99,12 @@ struct ContentView: View {
                 Button("Test the installed system keyboard") { showSystemTest = true }
                     .font(.system(size: 13, weight: .medium)).accessibilityIdentifier("system-test")
                 HStack(spacing: 20) {
+                    Link("Rate Ortholinear", destination: URL(string: "https://apps.apple.com/app/id6808996711?action=write-review")!)
                     Link("Privacy policy", destination: URL(string: "https://github.com/IgorVaryvoda/Ortholinear/blob/main/PRIVACY.md")!)
                     Link("Support", destination: URL(string: "https://github.com/IgorVaryvoda/Ortholinear/blob/main/SUPPORT.md")!)
                 }
                 .font(.system(size: 13, weight: .medium))
-                Text("BUILT FOR YOUR HANDS.  /  V0.7.1")
+                Text("BUILT FOR YOUR HANDS.  /  V0.8.0")
                     .font(.system(size: 9, weight: .medium, design: .monospaced)).tracking(1.5)
                     .foregroundStyle(.tertiary).padding(.bottom, 20)
             }
@@ -112,12 +115,20 @@ struct ContentView: View {
         .sheet(isPresented: $showGeometry) { GeometrySettings(preferences: $preferences) }
         .sheet(isPresented: $showSetup) { SetupView() }
         .sheet(isPresented: $showSystemTest) { SystemKeyboardTest() }
+        .task { ReviewRequester.shared.recordAppOpen() }
         .onChange(of: preferences) { _, value in
-            do { try KeyboardPublisher.publish(value) }
+            do {
+                try KeyboardPublisher.publish(value)
+                ReviewRequester.shared.maybeRequest(.returningCustomizer, using: requestReview)
+            }
             catch { saveError = "The preview was updated, but settings could not be shared with the extension. Check that both targets use the same App Group and signing team." }
         }
         .onReceive(NotificationCenter.default.publisher(for: ProHooks.accessChanged)) { _ in
             try? KeyboardPublisher.publish(preferences)
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(1.5))
+                ReviewRequester.shared.maybeRequest(.proUnlocked, using: requestReview)
+            }
         }
         .alert("Settings weren’t saved", isPresented: Binding(get: { saveError != nil }, set: { if !$0 { saveError = nil } })) {
             Button("OK", role: .cancel) { saveError = nil }
@@ -427,8 +438,53 @@ struct GeometrySettings: View {
             } footer: {
                 Text("Settings save on this device. Dismiss and reopen the system keyboard to apply changes. The language key switches languages as you type.")
             }
+            Section {
+                Link(destination: URL(string: "https://apps.apple.com/app/id6814991311?pt=126383357&ct=xpromo_ortholinear&mt=8")!) {
+                    moreAppRow(
+                        icon: "photo.on.rectangle.angled",
+                        title: "Press for iPhone",
+                        subtitle: "Shrink videos and clean photos offline. One-time unlock."
+                    )
+                }
+                Link(destination: URL(string: "https://apps.apple.com/app/id6819591230?pt=126383357&ct=xpromo_ortholinear&mt=8")!) {
+                    moreAppRow(
+                        icon: "square.grid.3x3.topleft.filled",
+                        title: "Stitch Puzzle",
+                        subtitle: "Calm cross-stitch thread puzzles. No timers, no lives."
+                    )
+                }
+                Link(destination: URL(string: "https://apps.apple.com/app/id6449232498?pt=126383357&ct=xpromo_ortholinear&mt=8")!) {
+                    moreAppRow(
+                        icon: "globe.europe.africa",
+                        title: "Earth Roulette",
+                        subtitle: "Spin for a random destination and check real flight deals."
+                    )
+                }
+            } header: {
+                Text("More apps by Igor")
+            } footer: {
+                Text("Links open the App Store. Ortholinear makes no network requests on its own.")
+            }
         }
         .accessibilityIdentifier("geometry-controls")
+    }
+
+    private func moreAppRow(icon: String, title: String, subtitle: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.title3)
+                .frame(width: 28)
+                .foregroundStyle(accent)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.body.weight(.medium)).foregroundStyle(.primary)
+                Text(subtitle).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "arrow.up.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.vertical, 2)
     }
 
     private var digitFooter: String {
@@ -480,16 +536,40 @@ struct SetupView: View {
         NavigationStack {
             List {
                 Section {
-                    Label("Open Settings → General → Keyboard", systemImage: "1.circle")
-                    Label("Choose Keyboards → Add New Keyboard", systemImage: "2.circle")
-                    Label("Select Ortholinear", systemImage: "3.circle")
-                    Label("In any text field, use the globe to switch to Ortholinear", systemImage: "4.circle")
-                } header: { Text("A one-time setup") } footer: {
-                    Text("Ortholinear does not request Full Access. Typing and geometry settings work without network access.")
-                }
+                    setupStep(
+                        number: "1",
+                        icon: "gearshape.fill",
+                        title: "Open Settings → General → Keyboard",
+                        detail: "Tap the button below. If iOS opens Ortholinear’s own page, tap Back to reach Settings."
+                    )
+                    setupStep(
+                        number: "2",
+                        icon: "plus.circle.fill",
+                        title: "Keyboards → Add New Keyboard…",
+                        detail: "Scroll to Third-Party Keyboards and tap Ortholinear."
+                    )
+                    setupStep(
+                        number: "3",
+                        icon: "lock.shield.fill",
+                        title: "Leave Full Access off",
+                        detail: "Ortholinear never asks for Full Access. All layouts, suggestions and themes work offline."
+                    )
+                    setupStep(
+                        number: "4",
+                        icon: "globe",
+                        title: "Hold the globe key in any app",
+                        detail: "Tap or hold the globe below the keyboard and choose Ortholinear."
+                    )
+                } header: { Text("A one-time setup (30 seconds)") }
                 Section {
-                    Button("Open Settings") {
+                    Button {
                         if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                    } label: {
+                        HStack {
+                            Label("Open Settings", systemImage: "arrow.up.right.square")
+                                .font(.body.weight(.semibold))
+                            Spacer()
+                        }
                     }
                 } footer: { Text("If Settings opens the app page, return to the main Settings list and follow the steps above.") }
                 Section("Where it works") {
@@ -502,10 +582,34 @@ struct SetupView: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }.tint(accent)
     }
+
+    private func setupStep(number: String, icon: String, title: String, detail: String) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(accent.opacity(0.12))
+                    .frame(width: 38, height: 38)
+                Image(systemName: icon)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(accent)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text("STEP \(number)")
+                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                        .foregroundStyle(accent)
+                }
+                Text(title).font(.subheadline.weight(.semibold))
+                Text(detail).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, 4)
+    }
 }
 
 struct SystemKeyboardTest: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
     @State private var text = ""
     @State private var email = ""
     @State private var fields = [String](repeating: "", count: 6)
@@ -540,7 +644,15 @@ struct SystemKeyboardTest: View {
                 }
             }
             .navigationTitle("System keyboard test").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        let typedCount = text.trimmingCharacters(in: .whitespacesAndNewlines).count
+                        dismiss()
+                        ReviewRequester.shared.maybeRequest(.systemTestTyped(characterCount: typedCount), using: requestReview)
+                    }
+                }
+            }
         }
     }
 

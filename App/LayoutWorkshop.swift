@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -7,6 +8,7 @@ extension UTType {
 
 /// Rearranges a language's letters. Edits stay a draft until Apply puts them in the keyboard.
 struct LayoutWorkshop: View {
+    @Environment(\.requestReview) private var requestReview
     @Binding var preferences: KeyboardPreferences
     @State private var language: KeyboardLanguage
     @State private var drafts: [KeyboardLanguage: CustomLetterLayout] = [:]
@@ -237,9 +239,13 @@ struct LayoutWorkshop: View {
 
     private func apply() {
         // A layout identical to the built-in one would only freeze it against later setting changes.
-        preferences.customLayouts[language] = draft == builtIn ? nil : draft
+        let applyingCustom = draft != builtIn
+        preferences.customLayouts[language] = applyingCustom ? draft : nil
         drafts[language] = nil
         notice = "Applied. Dismiss and reopen the keyboard to use it."
+        if applyingCustom {
+            ReviewRequester.shared.maybeRequest(.workshopApplied, using: requestReview)
+        }
     }
 
     private func open(_ url: URL) {

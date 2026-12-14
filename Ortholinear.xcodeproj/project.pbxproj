@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		01B65591D33D8B66B676217F /* LanguageMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5F04871282EAE256326968 /* LanguageMemory.swift */; };
+		03AEC61C71E9238BB27CA000 /* ReviewPromptPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83AFD7D814F7721696C90BFC /* ReviewPromptPolicy.swift */; };
 		03CBFF3C82CAF53A25CD9E21 /* uk-context.json in Resources */ = {isa = PBXBuildFile; fileRef = A1EA96DEC416EC3C685B52C3 /* uk-context.json */; };
 		046917C296876109A0BD898D /* CustomLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1F7D709E48A6AD263F5072 /* CustomLayout.swift */; };
 		0481D40368ACECCCAC6A2EE8 /* PunctuationSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0E39453769AEEE16E7100E5 /* PunctuationSpacing.swift */; };
@@ -39,8 +40,10 @@
 		523C692E92161C2115A75674 /* SuggestionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E00478A24886CBF8659DD76 /* SuggestionBar.swift */; };
 		57AEE23747365CD665217DAD /* uk.orthlex in Resources */ = {isa = PBXBuildFile; fileRef = 240D35462685BB3A9B828BE7 /* uk.orthlex */; };
 		57BA8D1A393E327B0CBABB8B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 86C599F5F1C2F0DED98F1A14 /* PrivacyInfo.xcprivacy */; };
+		5E4EAE0B1564020B08E6636D /* ReviewPromptPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83AFD7D814F7721696C90BFC /* ReviewPromptPolicy.swift */; };
 		5FD950D5BFB33E327D9AF4B4 /* KeyboardTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = A397B32EABEC39A4351C924A /* KeyboardTips.swift */; };
 		63DC5973629D9E20DC0D211E /* LayoutRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9098C19BACFDBF1568B8601 /* LayoutRecovery.swift */; };
+		6DF9D5086F28F68DC63623D7 /* ReviewRequester.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5DF908DA31CB583918B0D56 /* ReviewRequester.swift */; };
 		70B17601BF194ED53611B64A /* GlideDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34FA4C50C5E143D0378226B1 /* GlideDecoder.swift */; };
 		72D41E6D708E0820D9C66E8C /* TextExpansion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6122D43F73AFC513581816F /* TextExpansion.swift */; };
 		76E8A2096472863C92260E8A /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18883B1E32D31C78BBBC5823 /* KeyboardView.swift */; };
@@ -133,6 +136,7 @@
 		64A444EABA05F1E4609B1364 /* OrtholinearApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrtholinearApp.swift; sourceTree = "<group>"; };
 		6B02D6E44805FCD3D3FB6CFA /* DictionaryCredits.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = DictionaryCredits.txt; sourceTree = "<group>"; };
 		78BBA25BF6BCCA40DCE2A92C /* AutoCapitalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoCapitalization.swift; sourceTree = "<group>"; };
+		83AFD7D814F7721696C90BFC /* ReviewPromptPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPromptPolicy.swift; sourceTree = "<group>"; };
 		86C599F5F1C2F0DED98F1A14 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		9D1EC3C852136D49D509329A /* Ortholinear.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Ortholinear.entitlements; sourceTree = "<group>"; };
 		A1EA96DEC416EC3C685B52C3 /* uk-context.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "uk-context.json"; sourceTree = "<group>"; };
@@ -147,6 +151,7 @@
 		B55F3BD1452778CE31651E34 /* LanguageSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSettings.swift; sourceTree = "<group>"; };
 		D0E39453769AEEE16E7100E5 /* PunctuationSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PunctuationSpacing.swift; sourceTree = "<group>"; };
 		D189638075168513F1DBAF7E /* KeyboardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardModel.swift; sourceTree = "<group>"; };
+		D5DF908DA31CB583918B0D56 /* ReviewRequester.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewRequester.swift; sourceTree = "<group>"; };
 		D8BD329D52E74E3AFAF37B4B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		DC39E6531473C8F6C5B467BD /* DeleteRepeat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteRepeat.swift; sourceTree = "<group>"; };
 		DE5F04871282EAE256326968 /* LanguageMemory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageMemory.swift; sourceTree = "<group>"; };
@@ -210,6 +215,7 @@
 				64A444EABA05F1E4609B1364 /* OrtholinearApp.swift */,
 				5964C3E29AFD44D3E85A98CF /* PreviewSurface.swift */,
 				F0DF3B8B2E55FD2B2F96A8EF /* ProHooks.swift */,
+				D5DF908DA31CB583918B0D56 /* ReviewRequester.swift */,
 				EF7D622F2A9EF67823BE3F93 /* SuggestionSettings.swift */,
 			);
 			path = App;
@@ -250,6 +256,7 @@
 				DE5F04871282EAE256326968 /* LanguageMemory.swift */,
 				A9098C19BACFDBF1568B8601 /* LayoutRecovery.swift */,
 				D0E39453769AEEE16E7100E5 /* PunctuationSpacing.swift */,
+				83AFD7D814F7721696C90BFC /* ReviewPromptPolicy.swift */,
 				FDEC805383E88E7CF2C89CDE /* Suggestions.swift */,
 				F6122D43F73AFC513581816F /* TextExpansion.swift */,
 				316AB932797C706443B88F6E /* TextNavigation.swift */,
@@ -475,6 +482,8 @@
 				23A0055C86092F4090020792 /* PreviewSurface.swift in Sources */,
 				3E08E40E407CFE8589D34CFC /* ProHooks.swift in Sources */,
 				0481D40368ACECCCAC6A2EE8 /* PunctuationSpacing.swift in Sources */,
+				03AEC61C71E9238BB27CA000 /* ReviewPromptPolicy.swift in Sources */,
+				6DF9D5086F28F68DC63623D7 /* ReviewRequester.swift in Sources */,
 				E650A8527B92C553E6630E54 /* SuggestionBar.swift in Sources */,
 				0F3D39C06934F1F81668FB54 /* SuggestionSettings.swift in Sources */,
 				EF76857CACE73D4C4A777A4B /* Suggestions.swift in Sources */,
@@ -510,6 +519,7 @@
 				3B0CADC790604AFF1E05F203 /* LayoutRecovery.swift in Sources */,
 				7BA9D990F92E94ACD2F48097 /* PreferenceStore.swift in Sources */,
 				D8D3211AB99208B4172A998C /* PunctuationSpacing.swift in Sources */,
+				5E4EAE0B1564020B08E6636D /* ReviewPromptPolicy.swift in Sources */,
 				523C692E92161C2115A75674 /* SuggestionBar.swift in Sources */,
 				F46E4CBC193AA5BEF4AA81F3 /* Suggestions.swift in Sources */,
 				B478973F076CDA9D243440D2 /* SystemSuggestions.swift in Sources */,
@@ -610,7 +620,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 24;
+				CURRENT_PROJECT_VERSION = 25;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 2Z5ZVRKA23;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -625,7 +635,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.7.1;
+				MARKETING_VERSION = 0.8.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				ORTHOLINEAR_APP_GROUP = group.com.varyvoda.Ortholinear;
@@ -777,7 +787,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 24;
+				CURRENT_PROJECT_VERSION = 25;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 2Z5ZVRKA23;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -798,7 +808,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.7.1;
+				MARKETING_VERSION = 0.8.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

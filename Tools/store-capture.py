@@ -13,7 +13,10 @@ import datetime, json, os, re, signal, subprocess, sys, time
 # App Store locale: (language the app launches in, words the typing scene types). None keeps the
 # simulator's English and the test's own Ukrainian words.
 LOCALES = {
-    "en-US": (None, None),
+    "en-US": (None, "Big keys feel grea"),
+    "en-GB": (None, "Big keys feel grea"),
+    "en-CA": (None, "Big keys feel grea"),
+    "en-AU": (None, "Big keys feel grea"),
     "uk": ("uk-UA", None),
     "pl": ("pl-PL", "Do zobaczenia jutro"),
     "cs": ("cs-CZ", "Ahoj jak se vede"),
@@ -61,6 +64,7 @@ for locale in locales:
     subprocess.run(["xcrun", "simctl", "uninstall", udid, "com.varyvoda.Ortholinear"])
     env = dict(os.environ, TEST_RUNNER_STORE_CAPTURE_DIR=raw)
     if language: env["TEST_RUNNER_STORE_LANGUAGE"] = language
+    if locale.startswith("en-"): env["TEST_RUNNER_STORE_SWITCH_TO_ENGLISH"] = "1"
     if words: env["TEST_RUNNER_STORE_TYPE"] = keys(words)
 
     def test(name):

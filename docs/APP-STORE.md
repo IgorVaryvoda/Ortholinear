@@ -1,19 +1,19 @@
 # App Store listing
 
-- Name: Ortholinear Keyboard
-- Subtitle: Big keys. Ukrainian + English
+- Name: Ortholinear: Big Keys Keyboard
+- Subtitle: Large Letters, Private Offline
 - Primary language: English (U.S.)
 - Localized listings: [docs/listing](listing/README.md), uploaded with `Tools/asc-listing.py`
 - Bundle ID: com.varyvoda.Ortholinear
 - SKU: ortholinear-ios
-- Version: 0.7.1 (24)
+- Version: 0.8.0 (25)
 - Primary category: Utilities
 - Secondary category: Productivity
 - Support URL: https://github.com/IgorVaryvoda/Ortholinear/blob/main/SUPPORT.md
 - Privacy URL: https://github.com/IgorVaryvoda/Ortholinear/blob/main/PRIVACY.md
-- Marketing URL: https://github.com/IgorVaryvoda/Ortholinear
+- Marketing URL: https://www.varyvoda.com/ortholinear/
 - Copyright: 2026 Igor Varyvoda
-- Keywords: polish,german,french,spanish,czech,slovak,croatian,serbian,bosnian,swedish,norwegian,danish,dutch
+- Keywords: fat,finger,senior,accessibility,ergonomic,custom,swipe,glide,colemak,dvorak,ukrainian,ipad,typo,easy
 
 ## Promotional text
 
@@ -100,6 +100,11 @@ The extension does not request Full Access (RequestsOpenAccess=false). The app w
 Version 0.6.0: Keyboard settings > Layout Workshop (free) rearranges a language's letters: tap a key, change what it types and holds, move or swap it, Try it, then Apply. Keyboard settings > Ortholinear Pro offers one non-consumable in-app purchase, com.varyvoda.Ortholinear.pro ("Unlock Pro"), with Restore purchases on the same screen; nothing that was free before is locked. Pro adds: flicks (Layout Workshop > Fill swipe-up with symbols, then Apply; swipe a letter up in the test drive), keycap colorways (Theme and colors), layers including a Navigate layer with word and line movement (Layers > add Navigate, turn on Layer key), text expansions (Text expansions > ;ty, then type ;ty and Space), and saved setups. Without Pro these rows show a PRO label and open the purchase screen. Purchases use StoreKit in the containing app only; the keyboard extension still has no Full Access (RequestsOpenAccess=false), no StoreKit and no network access. Layers and text expansions the user creates are stored on the device in the App Group and are only read by the keyboard.
 
 Version 0.5.0: in the app's test drive and in the installed keyboard, sentences start with a capital automatically (following the text field's own capitalization setting; email and web address fields stay lowercase), two Spaces type a period, and the row above the keys shows punctuation between words. Flick a top-row key down to type its digit (Keyboard settings > Letters · Digits offers a number row instead). Glide typing works in English and Ukrainian: slide across a word's letters and lift; other readings appear above the keys. Suggestions still change text only when tapped. Other layouts get suggestions from UITextChecker, and the keyboard reads the user's text replacements and contact names with requestSupplementaryLexicon. Both work without Full Access. There is still no network access, and nothing leaves the device.
+
+## What’s New in 0.8.0
+
+• Clearer step-by-step setup guide to enable Ortholinear in iOS Settings (still no Full Access needed).
+• Improved landscape keyboard sizing and subtle polish across settings.
 
 ## What’s New in 0.7.1
 
@@ -188,7 +193,9 @@ New languages and layouts:
 
 ## Submission status
 
-Version **0.7.1 (24)** was submitted to App Review on November 10, 2026, with automatic release after approval; App Store Connect reports **Waiting for Review**. It keeps the keyboard to about half of an iPhone screen in landscape. Build 24 is the Pro edition archived in Release from `OrtholinearPro` at public commit `85bdab6`, then uploaded with the Admin API key. The version, its What's New in all 15 locales (`Tools/asc-listing.py --apply`, then en-US), the build and the submission were created through the API; the screenshots, preview and review details carried over from 0.7.0. Submission ID: `dcfca7c8-b8eb-46d3-9fb7-a7ddfd12241c`. Version ID: `af20d3cf-8c76-425c-a4a2-921c3d4c130c`. Build ID: `1e80a363-9872-40d7-bc89-2a33cbb6c8ac`.
+Version **0.8.0 (25)** is prepared in App Store Connect (`PREPARE_FOR_SUBMISSION`, Version ID `0c6e6ece-92d4-432b-8246-4b43d099b381`) via `Tools/asc-v080-prep.mjs` on December 14, 2026: all 18 locales (`en-US`, `en-GB`, `en-CA`, `en-AU`, `es-MX`, `uk`, and 12 EU locales), `marketingUrl` (`https://www.varyvoda.com/ortholinear/`), 108 framed 6.9" iPhone screenshots (new English Slot #1 + *"No Full Access. 100% Offline."* Slot #2), and 3 Custom Product Pages (`3081b6d5-cef5-4314-b07c-8d6a2e3101a9`, `84b3d396-c2f6-44ea-aecb-f6543f6d0f26`, `7de0451a-6cc2-4371-b875-d9eeab63b4df`) are uploaded. Ready to archive build 25 from `OrtholinearPro`, attach, bind organic CPP keywords in ASC, and submit.
+
+Version **0.7.1 (24)** is live (Ready for Sale). Submitted to App Review on November 10, 2026, with automatic release after approval. It keeps the keyboard to about half of an iPhone screen in landscape. Build 24 is the Pro edition archived in Release from `OrtholinearPro` at public commit `85bdab6`, then uploaded with the Admin API key. The version, its What's New in all 15 locales (`Tools/asc-listing.py --apply`, then en-US), the build and the submission were created through the API; the screenshots, preview and review details carried over from 0.7.0. Submission ID: `dcfca7c8-b8eb-46d3-9fb7-a7ddfd12241c`. Version ID: `af20d3cf-8c76-425c-a4a2-921c3d4c130c`. Build ID: `1e80a363-9872-40d7-bc89-2a33cbb6c8ac`.
 
 Version 0.7.0 (23) is live (Ready for Distribution), submitted on October 27, 2026. It added 14 listing localizations (docs/listing) with per-locale screenshots, captured with `Tools/store-capture.py` and framed by goldie, all uploaded with `Tools/asc-listing.py`. Build 23 is the Pro edition archived in Release from `OrtholinearPro` at public commit `032a7ba`. Submission ID: `50f998df-af70-4f5f-9ddf-6cdb800e91d3`. Version ID: `7d65dba7-0b47-4556-827e-c9221bcbe699`. Build ID: `6f6d5be0-63a2-4e0e-9965-0951423d4a84`. The Ortholinear Pro display name and description in the same 13 new locales, submitted with `POST /v1/inAppPurchaseSubmissions`, are approved.
 

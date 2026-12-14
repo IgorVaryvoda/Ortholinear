@@ -4,6 +4,9 @@ The English (U.S.) listing in [APP-STORE.md](../APP-STORE.md) is the source. Eac
 
 | Locale | Language | Keyboard layout it leads with |
 | --- | --- | --- |
+| `en-GB` | English (U.K.) | English (+ Europe secondary index) |
+| `en-CA` | English (Canada) | English + Ukrainian |
+| `en-AU` | English (Australia) | English (stacks with `en-GB`) |
 | `uk` | Ukrainian | Українська |
 | `pl` | Polish | Polski |
 | `cs` | Czech | Čeština |

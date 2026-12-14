@@ -53,6 +53,10 @@ final class StoreCaptureTests: XCTestCase {
     func test1Type() throws {
         let app = launch()
         app.buttons["clear-preview"].tap()
+        if environment["STORE_SWITCH_TO_ENGLISH"] == "1" {
+            let switchButton = app.buttons["key-Switch to English"]
+            if switchButton.waitForExistence(timeout: 2) { switchButton.tap() }
+        }
         // Automatic capitals put Shift on in the empty field.
         if let keys = environment["STORE_TYPE"] {
             type(keys.components(separatedBy: ","), in: app)

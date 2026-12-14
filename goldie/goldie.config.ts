@@ -6,28 +6,106 @@ const APP_ROOT = "/Users/igorvaryvoda/Projects/Ortholinear";
 const COPY: Record<string, Record<string, [string, string]>> = {
   "en-US": {
     "type": [
-      "Bigger keys",
-      "Straight rows give every letter a wider key. Ukrainian, English and 13 more."
+      "Bigger keys. Fewer typos.",
+      "Straight rows give every letter a wider key — adjustable up to 88 pt."
+    ],
+    "private": [
+      "No Full Access. 100% Offline.",
+      "Zero tracking, zero network, MIT open source. Your words stay yours."
     ],
     "suggest": [
-      "Tap-only suggestions",
-      "Nothing changes unless you choose it. All on your iPhone."
-    ],
-    "languages": [
-      "15 languages",
-      "Ukrainian first, plus Polish, German, French and more."
+      "No forced autocorrect",
+      "Tap-only suggestions, glide typing, Colemak, Dvorak and 15 languages."
     ],
     "themes": [
-      "Make it yours",
-      "Seven themes, including Tokyo Night and Nord."
+      "Themes & Pro flicks",
+      "Seven free themes, plus optional Pro ($9.99 once, never a subscription)."
     ],
     "settings": [
       "Size every key",
-      "Key height, letter size and spacing, with a live preview."
+      "Key height, letter size and spacing, with a live preview on iPhone & iPad."
+    ],
+    "languages": [
+      "15 languages & custom layouts",
+      "English, Ukrainian, Polish, German, French, Spanish and free Layout Workshop."
+    ]
+  },
+  "en-GB": {
+    "type": [
+      "Bigger keys. Fewer typos.",
+      "Straight rows give every letter a wider key — adjustable up to 88 pt."
     ],
     "private": [
-      "Private by design",
-      "No Full Access. No network. Your words stay yours."
+      "No Full Access. 100% Offline.",
+      "Zero tracking, zero network, MIT open source. Your words stay yours."
+    ],
+    "suggest": [
+      "No forced autocorrect",
+      "Tap-only suggestions, glide typing, Colemak, Dvorak and 15 languages."
+    ],
+    "themes": [
+      "Themes & Pro flicks",
+      "Seven free themes, plus optional Pro — one purchase, never a subscription."
+    ],
+    "settings": [
+      "Size every key",
+      "Key height, letter size and spacing, with a live preview on iPhone & iPad."
+    ],
+    "languages": [
+      "15 languages & custom layouts",
+      "English, Ukrainian, Polish, German, French, Spanish and free Layout Workshop."
+    ]
+  },
+  "en-CA": {
+    "type": [
+      "Bigger keys. Fewer typos.",
+      "Straight rows give every letter a wider key. English, Ukrainian & French."
+    ],
+    "private": [
+      "No Full Access. 100% Offline.",
+      "Zero tracking, zero network, MIT open source. Your words stay yours."
+    ],
+    "suggest": [
+      "No forced autocorrect",
+      "Tap-only suggestions, glide typing, Colemak, Dvorak and 15 languages."
+    ],
+    "themes": [
+      "Themes & Pro flicks",
+      "Seven free themes, plus optional Pro — one purchase, never a subscription."
+    ],
+    "settings": [
+      "Size every key",
+      "Key height, letter size and spacing, with a live preview on iPhone & iPad."
+    ],
+    "languages": [
+      "15 languages & custom layouts",
+      "English, Ukrainian, Canadian French QWERTY, plus free Layout Workshop."
+    ]
+  },
+  "en-AU": {
+    "type": [
+      "Bigger keys. Fewer typos.",
+      "Straight rows give every letter a wider key — adjustable up to 88 pt."
+    ],
+    "private": [
+      "No Full Access. 100% Offline.",
+      "Zero tracking, zero network, MIT open source. Your words stay yours."
+    ],
+    "suggest": [
+      "No forced autocorrect",
+      "Tap-only suggestions, glide typing, Colemak, Dvorak and 15 languages."
+    ],
+    "themes": [
+      "Themes & Pro flicks",
+      "Seven free themes, plus optional Pro — one purchase, never a subscription."
+    ],
+    "settings": [
+      "Size every key",
+      "Key height, letter size and spacing, with a live preview on iPhone & iPad."
+    ],
+    "languages": [
+      "15 languages & custom layouts",
+      "English, Ukrainian, Polish, German, French, Spanish and free Layout Workshop."
     ]
   },
   "uk": {
@@ -399,7 +477,10 @@ const locales = Object.keys(COPY);
 const copy = (scene: string, part: 0 | 1) =>
   Object.fromEntries(locales.map((locale) => [locale, COPY[locale][scene][part]]));
 const subtitles: Record<string, string> = {
-  "en-US": "Big keys. Ukrainian + English",
+  "en-US": "Large Letters, Private Offline",
+  "en-GB": "Large Print, Private & Offline",
+  "en-CA": "Large Letters, Private, EN+UKR",
+  "en-AU": "Giant Buttons, No Full Access",
   "uk": "Великі клавіші. Українська",
   "pl": "Duże klawisze. Polski układ",
   "cs": "Velké klávesy pro češtinu",
@@ -413,7 +494,7 @@ const subtitles: Record<string, string> = {
   "fr-FR": "Grandes touches en français",
   "fr-CA": "Grandes touches, en français",
   "es-ES": "Teclas grandes, en español",
-  "es-MX": "Teclas grandes, en español"
+  "es-MX": "Teclas grandes, privado, fácil"
 };
 
 const config: GoldieConfig = {
@@ -443,7 +524,7 @@ const config: GoldieConfig = {
   },
 
   store: {
-    name: "Ortholinear Keyboard",
+    name: "Ortholinear: Big Keys Keyboard",
     subtitle: subtitles,
     developer: "Igor Varyvoda",
     category: "Utilities",
@@ -467,17 +548,17 @@ const config: GoldieConfig = {
     },
     {
       kind: "screenshot",
+      id: "private",
+      flow: "store-06-private",
+      headline: copy("private", 0),
+      subhead: copy("private", 1),
+    },
+    {
+      kind: "screenshot",
       id: "suggest",
       flow: "store-02-suggest",
       headline: copy("suggest", 0),
       subhead: copy("suggest", 1),
-    },
-    {
-      kind: "screenshot",
-      id: "languages",
-      flow: "store-03-languages",
-      headline: copy("languages", 0),
-      subhead: copy("languages", 1),
     },
     {
       kind: "screenshot",
@@ -495,10 +576,10 @@ const config: GoldieConfig = {
     },
     {
       kind: "screenshot",
-      id: "private",
-      flow: "store-06-private",
-      headline: copy("private", 0),
-      subhead: copy("private", 1),
+      id: "languages",
+      flow: "store-03-languages",
+      headline: copy("languages", 0),
+      subhead: copy("languages", 1),
     },
     {
       kind: "preview",
