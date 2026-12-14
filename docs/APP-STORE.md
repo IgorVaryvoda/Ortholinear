@@ -1,7 +1,7 @@
 # App Store listing
 
 - Name: Ortholinear: Big Keys Keyboard
-- Subtitle: Large Letters, Private Offline
+- Subtitle: Large Letters, No Full Access
 - Primary language: English (U.S.)
 - Localized listings: [docs/listing](listing/README.md), uploaded with `Tools/asc-listing.py`
 - Bundle ID: com.varyvoda.Ortholinear
@@ -13,7 +13,7 @@
 - Privacy URL: https://github.com/IgorVaryvoda/Ortholinear/blob/main/PRIVACY.md
 - Marketing URL: https://www.varyvoda.com/ortholinear/
 - Copyright: 2026 Igor Varyvoda
-- Keywords: fat,finger,senior,accessibility,ergonomic,custom,swipe,glide,colemak,dvorak,ukrainian,ipad,typo,easy
+- Keywords: fat,thumb,senior,private,offline,ergonomic,custom,swipe,glide,colemak,dvorak,ukrainian,ipad,typo
 
 ## Promotional text
 
@@ -193,7 +193,7 @@ New languages and layouts:
 
 ## Submission status
 
-Version **0.8.0 (25)** is prepared in App Store Connect (`PREPARE_FOR_SUBMISSION`, Version ID `0c6e6ece-92d4-432b-8246-4b43d099b381`) via `Tools/asc-v080-prep.mjs` on December 14, 2026: all 18 locales (`en-US`, `en-GB`, `en-CA`, `en-AU`, `es-MX`, `uk`, and 12 EU locales), `marketingUrl` (`https://www.varyvoda.com/ortholinear/`), 108 framed 6.9" iPhone screenshots (new English Slot #1 + *"No Full Access. 100% Offline."* Slot #2), and 3 Custom Product Pages (`3081b6d5-cef5-4314-b07c-8d6a2e3101a9`, `84b3d396-c2f6-44ea-aecb-f6543f6d0f26`, `7de0451a-6cc2-4371-b875-d9eeab63b4df`) are uploaded. Ready to archive build 25 from `OrtholinearPro`, attach, bind organic CPP keywords in ASC, and submit.
+Version **0.8.0 (25)** and all 3 Custom Product Pages were submitted to App Review on December 14, 2026, with automatic release after approval; App Store Connect reports **WAITING_FOR_REVIEW**. Build 25 is the Pro edition archived in Release from `OrtholinearPro` at public commit `561e803`, uploaded with the Admin API key, and attached as `VALID`. All 18 locales (`en-US`, `en-GB`, `en-CA`, `en-AU`, `es-MX`, `uk`, and 12 EU locales), `marketingUrl` (`https://www.varyvoda.com/ortholinear/`), 108 framed 6.9" iPhone screenshots, and 3 Custom Product Pages (`3081b6d5-cef5-4314-b07c-8d6a2e3101a9`, `84b3d396-c2f6-44ea-aecb-f6543f6d0f26`, `7de0451a-6cc2-4371-b875-d9eeab63b4df`) were uploaded and submitted together. Once 0.8.0 goes live (`READY_FOR_SALE`), run `Tools/asc-bind-cpp-keywords.mjs` to bind the new organic search keywords (`ukrainian`, `private`/`offline`, `colemak`/`dvorak`/`ergonomic`/`custom`) to the 3 CPPs. Submission ID: `bd71c92a-cd97-4579-9d7f-de573a9f8b64`. Version ID: `0c6e6ece-92d4-432b-8246-4b43d099b381`. Build ID: `c7a83e99-f615-4cc9-b82c-4795824a2dfd`.
 
 Version **0.7.1 (24)** is live (Ready for Sale). Submitted to App Review on November 10, 2026, with automatic release after approval. It keeps the keyboard to about half of an iPhone screen in landscape. Build 24 is the Pro edition archived in Release from `OrtholinearPro` at public commit `85bdab6`, then uploaded with the Admin API key. The version, its What's New in all 15 locales (`Tools/asc-listing.py --apply`, then en-US), the build and the submission were created through the API; the screenshots, preview and review details carried over from 0.7.0. Submission ID: `dcfca7c8-b8eb-46d3-9fb7-a7ddfd12241c`. Version ID: `af20d3cf-8c76-425c-a4a2-921c3d4c130c`. Build ID: `1e80a363-9872-40d7-bc89-2a33cbb6c8ac`.
 
