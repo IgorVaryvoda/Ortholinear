@@ -1,0 +1,119 @@
+{
+  "format": "ortholinear-layout",
+  "language": "english",
+  "layout": {
+    "rows": [
+      [
+        {
+          "alternatives": [],
+          "output": "q"
+        },
+        {
+          "alternatives": [],
+          "output": "w"
+        },
+        {
+          "alternatives": [],
+          "output": "f"
+        },
+        {
+          "alternatives": [],
+          "output": "p"
+        },
+        {
+          "alternatives": [],
+          "output": "b"
+        },
+        {
+          "alternatives": [],
+          "output": "j"
+        },
+        {
+          "alternatives": [],
+          "output": "l"
+        },
+        {
+          "alternatives": [],
+          "output": "u"
+        },
+        {
+          "alternatives": [],
+          "output": "y"
+        }
+      ],
+      [
+        {
+          "alternatives": [],
+          "output": "a"
+        },
+        {
+          "alternatives": [],
+          "output": "r"
+        },
+        {
+          "alternatives": [],
+          "output": "s"
+        },
+        {
+          "alternatives": [],
+          "output": "t"
+        },
+        {
+          "alternatives": [],
+          "output": "g"
+        },
+        {
+          "alternatives": [],
+          "output": "m"
+        },
+        {
+          "alternatives": [],
+          "output": "n"
+        },
+        {
+          "alternatives": [],
+          "output": "e"
+        },
+        {
+          "alternatives": [],
+          "output": "i"
+        },
+        {
+          "alternatives": [],
+          "output": "o"
+        }
+      ],
+      [
+        {
+          "alternatives": [],
+          "output": "z"
+        },
+        {
+          "alternatives": [],
+          "output": "x"
+        },
+        {
+          "alternatives": [],
+          "output": "c"
+        },
+        {
+          "alternatives": [],
+          "output": "d"
+        },
+        {
+          "alternatives": [],
+          "output": "v"
+        },
+        {
+          "alternatives": [],
+          "output": "k"
+        },
+        {
+          "alternatives": [],
+          "output": "h"
+        }
+      ]
+    ]
+  },
+  "version": 1
+}

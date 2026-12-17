@@ -1,0 +1,143 @@
+{
+  "format": "ortholinear-layout",
+  "language": "ukrainian",
+  "layout": {
+    "rows": [
+      [
+        {
+          "alternatives": [],
+          "output": "й"
+        },
+        {
+          "alternatives": [],
+          "output": "ц"
+        },
+        {
+          "alternatives": [],
+          "output": "у"
+        },
+        {
+          "alternatives": [],
+          "output": "к"
+        },
+        {
+          "alternatives": [],
+          "output": "е"
+        },
+        {
+          "alternatives": [],
+          "output": "н"
+        },
+        {
+          "alternatives": [
+            "ґ"
+          ],
+          "output": "г"
+        },
+        {
+          "alternatives": [],
+          "output": "ш"
+        },
+        {
+          "alternatives": [],
+          "output": "щ"
+        },
+        {
+          "alternatives": [],
+          "output": "з"
+        },
+        {
+          "alternatives": [],
+          "output": "х"
+        }
+      ],
+      [
+        {
+          "alternatives": [],
+          "output": "ф"
+        },
+        {
+          "alternatives": [
+            "ї"
+          ],
+          "output": "і"
+        },
+        {
+          "alternatives": [],
+          "output": "в"
+        },
+        {
+          "alternatives": [],
+          "output": "а"
+        },
+        {
+          "alternatives": [],
+          "output": "п"
+        },
+        {
+          "alternatives": [],
+          "output": "р"
+        },
+        {
+          "alternatives": [],
+          "output": "о"
+        },
+        {
+          "alternatives": [],
+          "output": "л"
+        },
+        {
+          "alternatives": [],
+          "output": "д"
+        },
+        {
+          "alternatives": [],
+          "output": "ж"
+        },
+        {
+          "alternatives": [],
+          "output": "є"
+        }
+      ],
+      [
+        {
+          "alternatives": [],
+          "output": "я"
+        },
+        {
+          "alternatives": [],
+          "output": "ч"
+        },
+        {
+          "alternatives": [],
+          "output": "с"
+        },
+        {
+          "alternatives": [],
+          "output": "м"
+        },
+        {
+          "alternatives": [],
+          "output": "и"
+        },
+        {
+          "alternatives": [],
+          "output": "т"
+        },
+        {
+          "alternatives": [],
+          "output": "ь"
+        },
+        {
+          "alternatives": [],
+          "output": "б"
+        },
+        {
+          "alternatives": [],
+          "output": "ю"
+        }
+      ]
+    ]
+  },
+  "version": 1
+}

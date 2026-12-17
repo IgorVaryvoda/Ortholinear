@@ -244,6 +244,22 @@ final class CustomLayoutTests: XCTestCase {
         XCTAssertFalse(partial.layout.isUsable(for: .english))
     }
 
+    func testGalleryLayoutFilesAreValidAndUsable() throws {
+        let layoutsDir = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("docs/layouts")
+        let files = try FileManager.default.contentsOfDirectory(at: layoutsDir, includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "ortholayout" }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
+        XCTAssertEqual(files.count, 12, "Expected 12 gallery .ortholayout files")
+        for url in files {
+            let data = try Data(contentsOf: url)
+            let layoutFile = try LayoutFile.read(data)
+            XCTAssertEqual(layoutFile.layout.problems(for: layoutFile.language), [], "Problems in \(url.lastPathComponent)")
+        }
+    }
+
     private func layer(_ name: String, _ rows: [[CustomKey]]) -> CustomLayer {
         CustomLayer(name: name, rows: rows)
     }
